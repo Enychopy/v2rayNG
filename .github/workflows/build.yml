@@ -28,7 +28,7 @@ jobs:
         run: |
           set +o pipefail
           yes | sdkmanager --licenses
-          sdkmanager --install "platform-tools" "platforms;android-36" "ndk;27.2.12479018"
+          sdkmanager --install "platform-tools" "platforms;android-37.1" "ndk;27.2.12479018"
       - name: Compilar biblioteca HEV SOCKS5 (NDK)
         run: |
           export NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
