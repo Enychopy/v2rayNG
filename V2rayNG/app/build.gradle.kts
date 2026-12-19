@@ -9,7 +9,7 @@ android {
     namespace = "com.v2ray.ang"
     compileSdk {
         version = release(37) {
-            minorApiLevel = 1
+            minorApiLevel = 0
         }
     }
 
