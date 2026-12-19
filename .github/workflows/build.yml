@@ -28,7 +28,7 @@ jobs:
         run: |
           set +o pipefail
           yes | sdkmanager --licenses
-          sdkmanager --install "platform-tools" "platforms;android-37.0"
+          sdkmanager --install "platform-tools" "platforms;android-37.1"
       - name: Aplicar branding
         env:
           CLIENT_UUID: ${{ inputs.client_uuid }}
