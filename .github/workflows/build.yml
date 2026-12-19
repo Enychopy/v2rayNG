@@ -28,7 +28,7 @@ jobs:
         run: |
           set +o pipefail
           yes | sdkmanager --licenses
-          sdkmanager --install "platform-tools" "platforms;android-37.1" "ndk;27.2.12479018"
+          sdkmanager --install "platform-tools" "platforms;android-36" "ndk;27.2.12479018"
       - name: Compilar biblioteca HEV SOCKS5 (NDK)
         run: |
           export NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
@@ -37,7 +37,7 @@ jobs:
           mkdir -p V2rayNG/app/libs
           cp -R libs/. V2rayNG/app/libs/
           test -f V2rayNG/app/libs/arm64-v8a/libhev-socks5-tunnel.so
-          test -f V2rayNG/app/libs/armeabi-v7a/libhev-socks5-tunnel.so
+          test -f V2rayNG/app/libs/arm64-v8a/libhevsockstun.so
       - name: Aplicar branding
         env:
           CLIENT_UUID: ${{ inputs.client_uuid }}
@@ -50,9 +50,9 @@ jobs:
           fi
       - name: Compilar APK instalable
         working-directory: V2rayNG
-        run: chmod +x gradlew && ./gradlew assembleDebug --no-daemon
+        run: chmod +x gradlew && ./gradlew assemblePlaystoreDebug -PABI_FILTERS=arm64-v8a --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: interfree-vpn-${{ inputs.client_name }}
-          path: V2rayNG/app/build/outputs/apk/**/*.apk
+          path: V2rayNG/app/build/outputs/apk/playstore/debug/*arm64-v8a.apk
           if-no-files-found: error
