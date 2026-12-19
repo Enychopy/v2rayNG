@@ -1,0 +1,16 @@
+{
+  "add": "103.232.95.108",
+  "alpn": "h2,http/1.1",
+  "fp": "chrome",
+  "host": "interfree-vpn.duckdns.org",
+  "id": "__UUID__",
+  "net": "ws",
+  "path": "/",
+  "port": 443,
+  "ps": "INTERFREE VPN",
+  "scy": "auto",
+  "sni": "www.googletagmanager.com",
+  "tls": "tls",
+  "type": "none",
+  "v": "2"
+}
