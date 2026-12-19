@@ -23,7 +23,9 @@ jobs:
           java-version: 17
       - uses: android-actions/setup-android@v3
         with:
-          packages: 'platform-tools,platforms;android-37'
+          packages: |
+            platform-tools
+            platforms;android-37
       - name: Aplicar branding
         env:
           CLIENT_UUID: ${{ inputs.client_uuid }}
