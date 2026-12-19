@@ -9,8 +9,6 @@ if [ -n "$BAKED" ] && ! [[ "$BAKED" =~ ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F
 fi
 TEMPLATE_B64="$(python3 -c 'import base64,sys;print(base64.b64encode(open(sys.argv[1],"rb").read()).decode())' "$PACK/config_template.json")"
 
-cp -r "$PACK/res/"* "$SRC/res/"
-find "$SRC/res" -name 'ic_launcher*.webp' -delete
 find "$SRC/res" -name 'strings.xml' -path '*values*' -exec sed -i 's|<string name="app_name">[^<]*</string>|<string name="app_name">INTERFREE VPN</string>|' {} +
 
 for f in "$APP/build.gradle.kts" "$APP/build.gradle"; do
@@ -81,12 +79,11 @@ object InterfreeBootstrap {
         val link = "vmess://" + Base64.encodeToString(json.toByteArray(Charsets.UTF_8), Base64.NO_WRAP)
         val imported = AngConfigManager.importBatchConfig(link, "", false)
         val guid = MmkvManager.decodeAllServerList().firstOrNull()
-        if (imported.first > 0 && guid != null) {
-            MmkvManager.setSelectServer(guid)
-            kv.encode("seeded_v2", true)
-        } else {
+        if (imported.first <= 0 || guid == null) {
             throw IllegalStateException("No se pudo importar la configuracion VMess")
         }
+        MmkvManager.setSelectServer(guid)
+        kv.encode("seeded_v2", true)
     }
 }
 EOK
